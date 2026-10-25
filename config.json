@@ -1,0 +1,84 @@
+{
+  "_comment": "Only add sources you own or are explicitly permitted to record.",
+
+  "notify": {
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    }
+  },
+
+  "sources": {
+    "selftest": {
+      "label": "Mux public test stream",
+      "enabled": true,
+      "mode": "direct",
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "container": "ts",
+      "remux_to_mp4": true,
+      "segment_seconds": 20,
+      "poll_seconds": 15,
+      "max_backoff_seconds": 120,
+      "retention": {
+        "max_days": 1,
+        "max_gb": 1,
+        "min_free_gb": 3
+      }
+    },
+
+    "my-obs": {
+      "label": "My OBS / RTMP ingest",
+      "enabled": false,
+      "mode": "direct",
+      "url": "rtmp://127.0.0.1:1935/live/mykey",
+      "container": "ts",
+      "remux_to_mp4": true,
+      "segment_seconds": 900,
+      "poll_seconds": 20,
+      "max_backoff_seconds": 300,
+      "retention": {
+        "max_days": 14,
+        "max_gb": 2,
+        "min_free_gb": 3
+      }
+    },
+
+    "my-camera": {
+      "label": "My RTSP camera",
+      "enabled": false,
+      "mode": "direct",
+      "url": "rtsp://user:password@192.168.1.50:554/stream1",
+      "rtsp_transport": "tcp",
+      "container": "ts",
+      "remux_to_mp4": true,
+      "segment_seconds": 600,
+      "poll_seconds": 30,
+      "max_backoff_seconds": 300,
+      "retention": {
+        "max_days": 7,
+        "max_gb": 2,
+        "min_free_gb": 3
+      }
+    },
+
+    "my-channel": {
+      "label": "My own live channel (needs streamlink)",
+      "enabled": false,
+      "mode": "streamlink",
+      "url": "https://www.twitch.tv/YOUR_OWN_CHANNEL",
+      "streamlink_quality": "best",
+      "streamlink_args": [],
+      "container": "ts",
+      "remux_to_mp4": true,
+      "segment_seconds": 900,
+      "poll_seconds": 60,
+      "max_backoff_seconds": 600,
+      "retention": {
+        "max_days": 7,
+        "max_gb": 2,
+        "min_free_gb": 3
+      }
+    }
+  }
+}

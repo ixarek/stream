@@ -1,0 +1,9 @@
+[Unit]
+Description=Repair stalled stream recording pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/stream
+ExecStart=/usr/bin/python3 %h/stream/stream_healthcheck.py

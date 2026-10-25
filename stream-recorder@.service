@@ -1,0 +1,20 @@
+[Unit]
+Description=stream recorder for source %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stream
+ExecStart=/usr/bin/python3 %h/stream/recorder.py --source %i
+Restart=always
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=60
+# recording is I/O bound, keep it out of the way of everything else
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+
+[Install]
+WantedBy=default.target

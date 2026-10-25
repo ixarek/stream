@@ -1,0 +1,19 @@
+[Unit]
+Description=Record public browser stream through ffmpeg
+After=browser-session.service
+Requires=browser-session.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stream
+ExecStart=%h/stream/.venv/bin/python %h/stream/browser_recorder.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+MemoryHigh=512M
+MemoryMax=768M
+OOMPolicy=stop
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Upload completed stream segments to Yandex Disk
+After=network-online.target browser-recorder.service
+Wants=network-online.target browser-recorder.service
+ConditionPathExists=%h/stream/yadisk.env
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stream
+EnvironmentFile=%h/stream/yadisk.env
+ExecStart=/usr/bin/python3 %h/stream/yadisk_uploader.py
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+KillMode=control-group
+MemoryHigh=384M
+MemoryMax=512M
+OOMPolicy=stop
+
+[Install]
+WantedBy=default.target

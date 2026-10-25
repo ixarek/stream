@@ -1,0 +1,8 @@
+.venv/
+browser-profile/
+probe/
+recordings/
+runtime/
+yadisk.env
+__pycache__/
+*.pyc

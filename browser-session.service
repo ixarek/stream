@@ -1,0 +1,19 @@
+[Unit]
+Description=Persistent Chromium session for public stream monitoring
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stream
+ExecStart=%h/stream/run_browser_session.sh
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+KillMode=control-group
+MemoryHigh=1G
+MemoryMax=1536M
+OOMPolicy=stop
+
+[Install]
+WantedBy=default.target
