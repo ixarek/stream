@@ -108,6 +108,10 @@ def webdav_remote_size(remote_path: str) -> int | None:
     result = run(["rclone", "size", "--json", remote_path], timeout=120)
     if result.returncode != 0:
         return None
+    try:
+        return int(json.loads(result.stdout)["bytes"])
+    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return None
 
 
 def rest_request(
@@ -204,10 +208,6 @@ def rest_upload(path: Path, final_name: str) -> bool:
     path.unlink(missing_ok=True)
     log(f"[upload] REST verified and removed locally: {final_name}")
     return True
-    try:
-        return int(json.loads(result.stdout)["bytes"])
-    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
-        return None
 
 
 def upload(path: Path) -> bool:

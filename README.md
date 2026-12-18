@@ -221,3 +221,9 @@ poll ──► resolve_url ──► ffprobe (эфир есть?)
 
 Перекодирования нет нигде, кроме ремукса контейнера (`-c copy`), так что 2 vCPU
 этой VPS хватает с большим запасом — нагрузка упирается в диск и сеть.
+
+## Настройки VPS s262852
+
+Шаблоны дополнительных настроек user-systemd находятся в `deploy/`: `browser-session-override.conf`, `browser-recorder-override.conf` и `stream-novnc.service`. Они используют локальный HTTP-прокси Xray `127.0.0.1:17890`, отдельный дисплей `:98` и страницу `https://ros.bonga-cams.com/katherine-ross`. Путь к Chromium и адрес прокси следует проверить перед переносом на другой сервер. noVNC слушает только `127.0.0.1:6081`; доступ с компьютера через `ssh -N -L 16082:127.0.0.1:6081 USER@VPS`, затем `http://127.0.0.1:16082/vnc.html?autoconnect=true`.
+
+Для автозапуска включены `browser-session.service`, `browser-recorder.service`, `stream-novnc.service` и `yadisk-uploader.service`, а также `loginctl enable-linger USER`. Настройки и учётные данные Яндекс Диска в `yadisk.env` в Git не включаются. Скрипт `configure_yadisk.sh` проверяет авторизацию до сохранения новых настроек; успешная проверка не гарантирует завершение последующей загрузки.

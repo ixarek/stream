@@ -30,6 +30,9 @@ sleep 1
 
 export DISPLAY=":$DISPLAY_NUM"
 "$CHROME_BIN" \
+  --proxy-server=http://127.0.0.1:17890 \
+  --disable-quic \
+  --force-webrtc-ip-handling-policy=disable_non_proxied_udp \
   --user-data-dir="$PROFILE_DIR" \
   --no-sandbox \
   --no-first-run \

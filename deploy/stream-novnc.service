@@ -1,0 +1,9 @@
+[Unit]
+Description=Local noVNC for stream browser
+After=browser-session.service
+Requires=browser-session.service
+[Service]
+ExecStart=/usr/bin/websockify --web /usr/share/novnc 127.0.0.1:6081 127.0.0.1:5901
+Restart=always
+[Install]
+WantedBy=default.target
